@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tính Toán Nhanh</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976D2">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { margin: 0; padding: env(safe-area-inset-top) 0; background-color: #ffffff; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Toán Nhanh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1976D2; /* Xanh dương đậm rực rỡ */
+            --secondary-color: #FFC107; /* Vàng hổ phách tương phản */
+            --bg-color: #F5F5F5;
+            --surface-color: #FFFFFF;
+            --text-color: #212121; /* Đen đậm dễ đọc */
+            --error-color: #D32F2F;
+            --success-color: #2E7D32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app-container {
+            background-color: var(--surface-color);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .btn-add {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-sub {
+            background-color: var(--secondary-color);
+            color: #000;
+        }
+
+        .btn-clear {
+            background-color: #E0E0E0;
+            color: #333;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .result-area {
+            background-color: #E8F5E9;
+            border: 2px dashed var(--success-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--success-color);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        #resultValue {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success-color);
+            display: block;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 8px;
+            min-height: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Cộng & Trừ</h1>
+        </header>
+
+        <div class="content">
+            <div class="input-group">
+                <label for="num1">Số thứ nhất (A)</label>
+                <input type="number" id="num1" placeholder="Nhập số A">
+            </div>
+
+            <div class="input-group">
+                <label for="num2">Số thứ hai (B)</label>
+                <input type="number" id="num2" placeholder="Nhập số B">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-add" onclick="calculate('+')">Cộng (+)</button>
+                <button class="btn-sub" onclick="calculate('-')">Trừ (-)</button>
+            </div>
+
+            <div class="result-area">
+                <span class="result-label">Kết quả</span>
+                <span id="resultValue">0</span>
+            </div>
+            
+            <div id="errorMsg" class="error-msg"></div>
+
+            <button class="btn-clear" onclick="clearAll()">Làm mới</button>
+        </div>
+    </div>
+
+    <script>
+        function calculate(operator) {
+            const num1Input = document.getElementById('num1');
+            const num2Input = document.getElementById('num2');
+            const resultDisplay = document.getElementById('resultValue');
+            const errorDisplay = document.getElementById('errorMsg');
+
+            const val1 = parseFloat(num1Input.value);
+            const val2 = parseFloat(num2Input.value);
+
+            // Reset error
+            errorDisplay.innerText = '';
+
+            // Validation
+            if (isNaN(val1) || isNaN(val2)) {
+                errorDisplay.innerText = 'Vui lòng nhập đầy đủ hai số hợp lệ!';
+                resultDisplay.innerText = '--';
+                return;
+            }
+
+            let result = 0;
+            if (operator === '+') {
+                result = val1 + val2;
+            } else {
+                result = val1 - val2;
+            }
+
+            // Format result logic (giới hạn số thập phân nếu cần)
+            if (!Number.isInteger(result)) {
+                result = parseFloat(result.toFixed(4));
+            }
+
+            // Animation effect
+            resultDisplay.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                resultDisplay.style.transform = "scale(1)";
+            }, 200);
+
+            resultDisplay.innerText = result;
+        }
+
+        function clearAll() {
+            document.getElementById('num1').value = '';
+            document.getElementById('num2').value = '';
+            document.getElementById('resultValue').innerText = '0';
+            document.getElementById('errorMsg').innerText = '';
+            document.getElementById('num1').focus();
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
